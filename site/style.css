@@ -76,6 +76,13 @@ dd{margin:0}
 .note{background:var(--cream);padding:20px 24px;border-radius:12px;max-width:none;margin:0}
 
 .get{background:var(--orange)}.get .two{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.fine{font-size:16px;margin-top:14px}
+.get .two{align-items:start}
+.get .acts{margin-bottom:34px}
+.get .code{margin:0 0 20px}
+.get ol{padding-left:1.3em;margin:0 0 18px}
+.get li{margin:0 0 10px}
+.get p code{font:14px/1.6 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 .code{position:relative;background:var(--film);color:var(--cream);border-radius:14px}
 pre{margin:0;padding:64px 24px 28px;overflow-x:auto;font:14px/1.9 ui-monospace,Menlo,monospace}
 .code button{position:absolute;right:12px;top:10px;min-height:44px;padding:0 18px;border:0;border-radius:9px;background:var(--amber);color:var(--film);font:700 16px Archivo,sans-serif;cursor:pointer}

@@ -3,7 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://stockshots.mojolayers.com"><b>Website</b></a> ·
+  <a href="https://github.com/moderniselife/StockShots/releases/latest/download/StockShots.zip"><b>Download</b></a> ·
+  <a href="https://stockshots.mojolayers.com">Website</a> ·
   <a href="#get-started">Get started</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#settings">Settings</a> ·
@@ -18,7 +19,19 @@ It can also save the icons and artwork inside macOS itself.
 
 ## Get started
 
-You need **macOS 15 or later** and **Xcode**.
+**[Download StockShots](https://github.com/moderniselife/StockShots/releases/latest/download/StockShots.zip)** for macOS 15 or later, on Apple silicon or Intel. Unzip it and move it to Applications.
+
+The app isn't notarised by Apple, so macOS blocks it the first time. Open it, click **Done**, then go to System Settings > **Privacy & Security** and click **Open Anyway**.
+
+1. Click **Request Access** for Accessibility and for Screen & System Audio Recording, and turn StockShots on in System Settings. Each gets a green tick when macOS grants it.
+2. Tick the apps you want.
+3. Press **Start**. Screenshots appear in the gallery as they are saved.
+
+After an update, macOS asks for the permissions again.
+
+### Build it yourself
+
+With **Xcode** installed:
 
 ```bash
 git clone https://github.com/moderniselife/StockShots.git
@@ -26,10 +39,6 @@ cd StockShots
 ./build.sh
 open build/StockShots.app
 ```
-
-1. Click **Request Access** for Accessibility and for Screen & System Audio Recording, and turn StockShots on in System Settings. Each gets a green tick when macOS grants it.
-2. Tick the apps you want.
-3. Press **Start**. Screenshots appear in the gallery as they are saved.
 
 Prefer Xcode? Open `StockShots.xcodeproj` and choose your team under Signing.
 
@@ -122,7 +131,24 @@ Add `-foreground YES` to bring each app to the front. Quit StockShots first if i
 | `Sources/PermissionManager.swift` | Permission checks and prompts |
 | `Resources/` | App icon |
 | `site/` | The website: plain HTML, CSS and JavaScript with no build step |
+| `.github/workflows/build.yml` | Builds every change, and publishes releases |
 | `project.yml` | [XcodeGen](https://github.com/yonaskolb/XcodeGen) spec. Run `xcodegen generate` after adding files |
+
+## Releases
+
+GitHub builds every pull request and every change to `main`. To publish a version, a maintainer tags a commit on `main`:
+
+```bash
+git tag v1.2.3 && git push origin v1.2.3
+```
+
+Pull requests are only compiled, with a read-only token and no secrets, and a maintainer approves each run from an outside contributor. Only a version tag can publish, and only admins can create one. Published releases can't be changed.
+
+Each download carries a signed record of the commit and workflow that built it:
+
+```bash
+gh attestation verify StockShots.zip --repo moderniselife/StockShots
+```
 
 ## Licence
 

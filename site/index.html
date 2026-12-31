@@ -34,7 +34,8 @@
     <h1>Every stock Mac app, every view, photographed</h1>
     <div>
       <p>StockShots opens the apps that come with your Mac and saves a crisp picture of each tab, sidebar item and scroll position. You keep working while it does.</p>
-      <p class="acts"><a class="btn" href="#build">Build it</a><a class="btn line" href="https://github.com/moderniselife/StockShots">See the source</a></p>
+      <p class="acts"><a class="btn" href="https://github.com/moderniselife/StockShots/releases/latest/download/StockShots.zip">Download for Mac</a><a class="btn line" href="https://github.com/moderniselife/StockShots">See the source</a></p>
+      <p class="fine">Free, for macOS 15 or later. <a href="#get">How to open it the first time</a></p>
     </div>
   </div>
   <div class="reel" aria-label="Screenshots taken by StockShots" role="img">
@@ -108,19 +109,32 @@
   <p class="note">Screenshots show whatever is on screen, including mail, photos and account details. They are saved to a folder on your Desktop and StockShots uploads nothing. Look through them before you share any.</p>
 </section>
 
-<section class="get" id="build">
+<section class="get" id="get">
   <div class="band two">
     <div>
-      <h2>Build it in a minute or two</h2>
-      <p class="lead">You need macOS 15 or later and Xcode. There is no download yet, so you build it from source.</p>
-      <p>On first launch, allow Accessibility and Screen &amp; System Audio Recording. The app shows a tick beside each one as macOS grants it.</p>
+      <h2>Get StockShots</h2>
+      <p class="lead">One download for Apple silicon and Intel Macs, on macOS 15 or later.</p>
+      <p class="acts"><a class="btn" href="https://github.com/moderniselife/StockShots/releases/latest/download/StockShots.zip">Download for Mac</a><a class="btn line" href="https://github.com/moderniselife/StockShots/releases">All versions</a></p>
+      <h3>The first time you open it</h3>
+      <ol>
+        <li>Unzip it and move StockShots to Applications.</li>
+        <li>Open it. macOS says it can't verify the app, because it isn't notarised by Apple. Click <b>Done</b>.</li>
+        <li>In System Settings, open <b>Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</li>
+        <li>Allow Accessibility and Screen &amp; System Audio Recording. Each gets a tick as macOS grants it.</li>
+      </ol>
+      <p>After an update, macOS asks for those permissions again.</p>
     </div>
+    <div>
+    <h3>Or build it yourself</h3>
+    <p>With Xcode installed, this takes a minute or two.</p>
     <div class="code">
       <button id="copy" type="button">Copy</button>
       <pre><code id="cmd">git clone https://github.com/moderniselife/StockShots.git
 cd StockShots
 ./build.sh
 open build/StockShots.app</code></pre>
+    </div>
+    <p>GitHub builds every download from the public code and signs a record of it. To check yours, run <code>gh attestation verify StockShots.zip --repo moderniselife/StockShots</code>.</p>
     </div>
   </div>
 </section>
