@@ -1,0 +1,111 @@
+<p align="center">
+  <a href="https://stockshots.mojolayers.com"><img src="site/img/og.png" alt="StockShots: every stock Mac app, every view, photographed"></a>
+</p>
+
+<p align="center">
+  <a href="https://stockshots.mojolayers.com"><b>Website</b></a> ·
+  <a href="#get-started">Get started</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#settings">Settings</a>
+</p>
+
+StockShots is a native macOS app that opens Apple's built-in apps and saves a crisp screenshot of every view it can reach: tabs, sidebar items, System Settings panes and everything below the fold. It works in the background, several apps at a time, so you can keep using your Mac.
+
+![The StockShots window with a list of apps, a gallery of captures and the crawl settings](site/img/app.png)
+
+## Get started
+
+You need **macOS 15 or later** and **Xcode**.
+
+```bash
+git clone https://github.com/moderniselife/StockShots.git
+cd StockShots
+./build.sh
+open build/StockShots.app
+```
+
+1. Click **Request Access** for Accessibility and for Screen & System Audio Recording, and turn StockShots on in System Settings. Each gets a green tick when macOS grants it.
+2. Tick the apps you want.
+3. Press **Start**. Screenshots appear in the gallery as they are saved.
+
+Prefer Xcode? Open `StockShots.xcodeproj` and choose your team under Signing.
+
+> [!TIP]
+> `build.sh` signs with your Apple Development certificate if you have one, so macOS remembers the permissions between builds. Without one, you grant them again after each build.
+
+> [!IMPORTANT]
+> Screenshots show whatever is on screen, including mail, photos and account details. StockShots uploads nothing, but look through the folder before you share it.
+
+## What you get
+
+```
+~/Desktop/macOS_Stock_Screenshots/
+├── Font Book/
+│   ├── Light_001_Main_01.png
+│   ├── Light_002_Main - View as Grid_01.png
+│   └── Light_002_Main - View as Grid_02.png
+└── System Settings/
+    ├── Light_002_About_01.png
+    └── Light_003_Accessibility_01.png
+```
+
+Names hold the appearance, the view's number, its name and the scroll position. Existing files are never overwritten.
+
+## How it works
+
+1. **Open.** Each app launches without taking focus. Welcome screens are dismissed.
+2. **Explore.** The accessibility tree shows which sidebar rows and tabs a window has. System Settings panes are opened by direct link.
+3. **Capture.** `screencapture` photographs the window alone, even when it is covered or on another desktop.
+4. **Scroll.** The view moves a page at a time until two frames match. Repeats are dropped by comparing SHA-256 hashes of the pixels, with a small allowance for things like a blinking cursor.
+5. **Tidy up.** Apps that StockShots opened are quit again.
+
+## Settings
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Navigation delay | 1.2 s | How long each view gets to settle |
+| Views per app | 75 | The most sidebar items and tabs to open in one app |
+| Scrolls per view | 8 | The most pages to scroll in one view |
+| Light and Dark Mode | Off | Captures both, then restores yours. Asks to control System Events |
+| Remove window shadows | On | Saves the window without its drop shadow |
+| Work in the background | On | Leaves your focus and cursor alone |
+| Apps at once | 3 | From 1 to 6, in background mode |
+| Apps already open | Skip | Skip them, capture them, or capture and quit them |
+
+Windows captured in the background have the grey title bar buttons of an inactive window. Turn background mode off for the active look. Apps then come to the front one at a time and use your cursor, and Control-Esc stops the crawl.
+
+## What it leaves alone
+
+- **Settings.** It presses tabs and sidebar items, not the radio buttons, switches and checkboxes that change your Mac.
+- **Decisions.** If an app is waiting for an answer, the question stays open and the app is listed at the end.
+- **Disruptive apps.** FaceTime, Phone, Messages, Passwords, Photo Booth, Siri, Migration Assistant and others start unticked, each with the reason beside it.
+
+## Good to know
+
+- Welcome screens are recognised by their English button names.
+- Some apps remember the last tab they showed, so they may reopen on a different one.
+- Light and Dark Mode changes the whole Mac while it runs.
+
+## Start from the command line
+
+```bash
+open build/StockShots.app --args -crawl "Dictionary,Font Book" -maxItems 5
+```
+
+Add `-foreground YES` to bring each app to the front. Quit StockShots first if it is already running.
+
+## Project layout
+
+| Path | Contents |
+| --- | --- |
+| `Sources/App.swift` | App entry point and menu commands |
+| `Sources/ContentView.swift` | The interface |
+| `Sources/CrawlerEngine.swift` | Crawling, capturing and accessibility |
+| `Sources/PermissionManager.swift` | Permission checks and prompts |
+| `Resources/` | App icon |
+| `site/` | The website: plain HTML, CSS and JavaScript with no build step |
+| `project.yml` | [XcodeGen](https://github.com/yonaskolb/XcodeGen) spec. Run `xcodegen generate` after adding files |
+
+## Credits
+
+Made by [Mojo Layers](https://mojolayers.com). Not affiliated with Apple. App names and screenshots belong to their owners.

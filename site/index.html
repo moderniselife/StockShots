@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StockShots: every stock Mac app, photographed</title>
+<meta name="description" content="A native macOS app that opens Apple's built-in apps and saves a crisp screenshot of every view, tab, sidebar item and scroll position, while you keep working.">
+<meta name="theme-color" content="#ff6a1f">
+<link rel="canonical" href="https://stockshots.mojolayers.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stockshots.mojolayers.com/">
+<meta property="og:title" content="StockShots">
+<meta property="og:description" content="Every stock Mac app, every view, photographed.">
+<meta property="og:image" content="https://stockshots.mojolayers.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <nav aria-label="Main">
+    <a class="brand" href="#top"><img src="img/logo.svg" alt="" width="40" height="40">StockShots</a>
+    <a class="hide" href="#how">How it works</a>
+    <a class="hide" href="#app">The app</a>
+    <a class="hide" href="#careful">What it leaves alone</a>
+    <a class="btn small" href="https://github.com/moderniselife/StockShots">GitHub</a>
+  </nav>
+  <div class="intro" id="top">
+    <h1>Every stock Mac app, every view, photographed</h1>
+    <div>
+      <p>StockShots opens the apps that come with your Mac and saves a crisp picture of each tab, sidebar item and scroll position. You keep working while it does.</p>
+      <p class="acts"><a class="btn" href="#build">Build it</a><a class="btn line" href="https://github.com/moderniselife/StockShots">See the source</a></p>
+    </div>
+  </div>
+  <div class="reel" aria-label="Screenshots taken by StockShots" role="img">
+    <div class="strip a"></div>
+    <div class="strip b"></div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="how">
+  <h2>It scrolls until the picture stops changing</h2>
+  <p class="lead">Each view is captured from the top, then a page at a time. When two frames match, that view is finished and the last one is thrown away. These are the frames it took of Tips.</p>
+  <div class="film">
+    <figure><img src="img/tips-1.jpg" alt="Tips at the top of its page" loading="lazy"><figcaption>Frame 1<span>saved</span></figcaption></figure>
+    <figure><img src="img/tips-2.jpg" alt="Tips scrolled down one page" loading="lazy"><figcaption>Frame 2<span>saved</span></figcaption></figure>
+    <figure><img src="img/tips-3.jpg" alt="Tips scrolled to the end" loading="lazy"><figcaption>Frame 3<span>saved</span></figcaption></figure>
+    <figure class="cut"><img src="img/tips-3.jpg" alt="The same frame again, crossed out" loading="lazy"><svg viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path d="M22 24C98 66 200 138 282 180M276 18C206 72 96 142 20 184"/></svg><figcaption>Frame 4<span>same as 3, so it stops</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="behind">
+  <div class="band two">
+    <div class="desk" aria-hidden="true">
+      <img src="img/font-list.jpg" alt="" loading="lazy">
+      <img src="img/grapher-2d.jpg" alt="" loading="lazy">
+      <img src="img/chess.jpg" alt="" loading="lazy">
+      <div class="yours"><i></i><i></i><i></i><b>Your work</b><u></u><u></u><u></u><u></u></div>
+    </div>
+    <div>
+      <h2>It works behind your windows</h2>
+      <p class="lead">Apps open in the background, up to six at once. StockShots doesn't move your cursor, and if an app jumps to the front it hands focus straight back.</p>
+      <p>The catch: a window that isn't in front has grey title bar buttons, and that's how it is photographed. For the active look, switch background mode off and let it take the wheel, one app at a time.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="app">
+  <div class="band">
+    <h2>One window to run the lot</h2>
+    <p class="lead">Tick the apps you want, press Start, and watch the gallery fill.</p>
+    <img class="shot" src="img/app.png" width="1800" alt="The StockShots window: a list of apps on the left, a gallery of captured windows in the middle and settings on the right" loading="lazy">
+    <dl>
+      <div><dt>Light and Dark</dt><dd>Capture both, and your own setting comes back afterwards.</dd></div>
+      <div><dt>System Settings</dt><dd>Panes are found on your Mac and opened by direct link, not from a fixed list.</dd></div>
+      <div><dt>Clean edges</dt><dd>Window-only PNGs, with or without the drop shadow.</dd></div>
+      <div><dt>Your limits</dt><dd>Set the pace, the views per app and the scrolls per view.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band" id="careful">
+  <h2>What it leaves alone</h2>
+  <div class="cols">
+    <div><h3>Your settings</h3><p>It presses tabs and sidebar items. It doesn't press the radio buttons, switches and checkboxes that change how your Mac behaves.</p></div>
+    <div><h3>Questions meant for you</h3><p>Welcome screens get a “Continue”. Anything that asks for a decision stays open, and the app is listed so you can answer it.</p></div>
+    <div><h3>Apps you're using</h3><p>If an app is already open, it is skipped unless you say otherwise.</p></div>
+  </div>
+  <h3 class="un">These start unticked, and each says why</h3>
+  <ul class="tags" id="tags"></ul>
+  <p class="note">Screenshots show whatever is on screen, including mail, photos and account details. They are saved to a folder on your Desktop and StockShots uploads nothing. Look through them before you share any.</p>
+</section>
+
+<section class="get" id="build">
+  <div class="band two">
+    <div>
+      <h2>Build it in a minute or two</h2>
+      <p class="lead">You need macOS 15 or later and Xcode. There is no download yet, so you build it from source.</p>
+      <p>On first launch, allow Accessibility and Screen &amp; System Audio Recording. The app shows a tick beside each one as macOS grants it.</p>
+    </div>
+    <div class="code">
+      <button id="copy" type="button">Copy</button>
+      <pre><code id="cmd">git clone https://github.com/moderniselife/StockShots.git
+cd StockShots
+./build.sh
+open build/StockShots.app</code></pre>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="dark"><div class="band foot">
+  <a class="brand" href="#top"><img src="img/logo.svg" alt="" width="40" height="40">StockShots</a>
+  <p>Made by <a href="https://mojolayers.com">Mojo Layers</a>. Not affiliated with Apple. App names and screenshots belong to their owners.</p>
+  <a href="https://github.com/moderniselife/StockShots">Source on GitHub</a>
+</div></footer>
+<script src="script.js"></script>
+</body>
+</html>
