@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		04ABF38453F8714460E89E07 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 002149FD70F5313BA509BED1 /* App.swift */; };
+		59E9B95E146266C9950A637B /* IconExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D5724313221375CA19AABC0 /* IconExtractor.swift */; };
 		7B712D73E65D8DA932117225 /* CrawlerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8F1384EC2D1FD221D6E40B2 /* CrawlerEngine.swift */; };
 		D23751F436073AFFBA83C503 /* PermissionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C18ACA5DD0546F453A2DF3A /* PermissionManager.swift */; };
 		D6C63F052CCCA731999AB035 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 290B2855C29CB12889EF76FD /* Assets.xcassets */; };
@@ -17,6 +18,7 @@
 /* Begin PBXFileReference section */
 		002149FD70F5313BA509BED1 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
 		290B2855C29CB12889EF76FD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		2D5724313221375CA19AABC0 /* IconExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconExtractor.swift; sourceTree = "<group>"; };
 		534E11492B8E209BF52F1290 /* StockShots.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StockShots.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9C18ACA5DD0546F453A2DF3A /* PermissionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionManager.swift; sourceTree = "<group>"; };
 		A437DCD080F3F8FEDA976A4E /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -55,6 +57,7 @@
 				002149FD70F5313BA509BED1 /* App.swift */,
 				A437DCD080F3F8FEDA976A4E /* ContentView.swift */,
 				D8F1384EC2D1FD221D6E40B2 /* CrawlerEngine.swift */,
+				2D5724313221375CA19AABC0 /* IconExtractor.swift */,
 				9C18ACA5DD0546F453A2DF3A /* PermissionManager.swift */,
 			);
 			path = Sources;
@@ -133,6 +136,7 @@
 				04ABF38453F8714460E89E07 /* App.swift in Sources */,
 				FF5BB7898D049CEA5610678D /* ContentView.swift in Sources */,
 				7B712D73E65D8DA932117225 /* CrawlerEngine.swift in Sources */,
+				59E9B95E146266C9950A637B /* IconExtractor.swift in Sources */,
 				D23751F436073AFFBA83C503 /* PermissionManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

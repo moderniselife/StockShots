@@ -6,10 +6,13 @@
   <a href="https://stockshots.mojolayers.com"><b>Website</b></a> ·
   <a href="#get-started">Get started</a> ·
   <a href="#how-it-works">How it works</a> ·
-  <a href="#settings">Settings</a>
+  <a href="#settings">Settings</a> ·
+  <a href="#extract-icons">Extract icons</a>
 </p>
 
 StockShots is a native macOS app that opens Apple's built-in apps and saves a crisp screenshot of every view it can reach: tabs, sidebar items, System Settings panes and everything below the fold. It works in the background, several apps at a time, so you can keep using your Mac.
+
+It can also save the icons and artwork inside macOS itself.
 
 ![The StockShots window with a list of apps, a gallery of captures and the crawl settings](site/img/app.png)
 
@@ -74,6 +77,20 @@ Names hold the appearance, the view's number, its name and the scroll position. 
 
 Windows captured in the background have the grey title bar buttons of an inactive window. Turn background mode off for the active look. Apps then come to the front one at a time and use your cursor, and Control-Esc stops the crawl.
 
+## Extract icons
+
+<img src="site/img/icons.png" width="480" alt="The Extract Icons window, with a list of system folders to look in">
+
+Click **Extract Icons** in the toolbar, or press <kbd>⇧</kbd><kbd>⌘</kbd><kbd>I</kbd>. It needs no permissions, and saves to `~/Desktop/ExtractedMacIcons`, in a folder for each app or framework:
+
+- **Asset catalogs** (`.car`) become PNGs, one per image and appearance, at the largest size.
+- **SF Symbols** are drawn once each, large and in the regular weight.
+- **Icon files and PDFs** are copied as they are.
+
+On macOS 27 that comes to about 25,000 images and a little over 1 GB, in around half a minute on an Apple silicon Mac. **Save every size and variant** keeps everything instead, which takes much longer and writes well over 100,000 files.
+
+Reading asset catalogs relies on Apple's private CoreUI framework, so a macOS update could change what it finds. The artwork belongs to Apple. SF Symbols have [their own licence terms](https://developer.apple.com/sf-symbols/).
+
 ## What it leaves alone
 
 - **Settings.** It presses tabs and sidebar items, not the radio buttons, switches and checkboxes that change your Mac.
@@ -101,6 +118,7 @@ Add `-foreground YES` to bring each app to the front. Quit StockShots first if i
 | `Sources/App.swift` | App entry point and menu commands |
 | `Sources/ContentView.swift` | The interface |
 | `Sources/CrawlerEngine.swift` | Crawling, capturing and accessibility |
+| `Sources/IconExtractor.swift` | Icon and artwork extraction |
 | `Sources/PermissionManager.swift` | Permission checks and prompts |
 | `Resources/` | App icon |
 | `site/` | The website: plain HTML, CSS and JavaScript with no build step |

@@ -29,6 +29,13 @@ struct StockShotsApp: App {
                 Button("Reveal Screenshots in Finder") { engine.revealInFinder() }
             }
         }
+
+        Window("Extract Icons", id: "icons") {
+            IconExtractorView()
+                .environment(IconExtractor.shared)
+        }
+        .windowResizability(.contentSize)
+        .keyboardShortcut("i", modifiers: [.command, .shift])
     }
 }
 

@@ -3,6 +3,7 @@ import SwiftUI
 struct ContentView: View {
     @Environment(PermissionManager.self) private var permissions
     @Environment(CrawlerEngine.self) private var engine
+    @Environment(\.openWindow) private var openWindow
     @State private var showsSettings = true
 
     var body: some View {
@@ -46,6 +47,8 @@ struct ContentView: View {
                     .disabled(!permissions.canCrawl || engine.selectedCount == 0)
                     .help(startHelp)
             }
+            Button("Extract Icons", systemImage: "square.and.arrow.down.on.square") { openWindow(id: "icons") }
+                .help("Save the icons and artwork inside macOS")
             Button("Settings", systemImage: "sidebar.trailing") { showsSettings.toggle() }
                 .help("Show or hide crawl settings")
         }
@@ -422,5 +425,93 @@ private struct NotesList: View {
         }
         .frame(width: 380)
         .frame(maxHeight: 320)
+    }
+}
+
+// MARK: - Icons
+
+struct IconExtractorView: View {
+    @Environment(IconExtractor.self) private var extractor
+
+    var body: some View {
+        @Bindable var extractor = extractor
+        VStack(spacing: 0) {
+            Form {
+                Section {
+                    ForEach($extractor.sources) { $source in
+                        Toggle(isOn: $source.isIncluded) {
+                            Text(source.name)
+                            Text(source.path)
+                        }
+                    }
+                } header: {
+                    Text("Look in")
+                }
+                Section {
+                    Toggle(isOn: $extractor.everyVariant) {
+                        Text("Save every size and variant")
+                        Text("Can write well over 100,000 files. Otherwise you get the largest of each.")
+                    }
+                } footer: {
+                    Text("Asset catalogs become PNGs. Icon files and PDFs are copied as they are. The artwork belongs to Apple.")
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .formStyle(.grouped)
+            .fixedSize(horizontal: false, vertical: true)
+            .disabled(extractor.isRunning)
+            Divider()
+            status
+                .padding(16)
+        }
+        .frame(width: 480)
+    }
+
+    private var status: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            if extractor.phase == .running {
+                ProgressView(value: Double(extractor.completedFiles), total: Double(max(extractor.totalFiles, 1)))
+            }
+            HStack {
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(title).fontWeight(.medium)
+                    Text(detail).font(.callout).foregroundStyle(.secondary).lineLimit(2)
+                }
+                .monospacedDigit()
+                Spacer()
+                if extractor.isRunning {
+                    Button("Stop") { extractor.stop() }
+                        .disabled(extractor.phase == .stopping)
+                } else {
+                    if extractor.imageCount > 0 {
+                        Button("Reveal in Finder") { extractor.revealInFinder() }
+                    }
+                    Button("Extract") { extractor.start() }
+                        .buttonStyle(.borderedProminent)
+                        .disabled(!extractor.sources.contains(where: \.isIncluded))
+                }
+            }
+        }
+    }
+
+    private var title: String {
+        switch extractor.phase {
+        case .idle: "Ready"
+        case .scanning: "Looking for artwork"
+        case .running: extractor.currentBundle
+        case .stopping: "Stopping"
+        case .finished: "Finished"
+        case .stopped: "Stopped"
+        }
+    }
+
+    private var detail: String {
+        if let problem = extractor.problem { return problem }
+        let images = "\(extractor.imageCount.formatted()) images"
+        return switch extractor.phase {
+        case .idle, .scanning, .stopping: "Saves to Desktop/ExtractedMacIcons"
+        case .running: "\(images) · \(extractor.completedFiles) of \(extractor.totalFiles) files"
+        case .finished, .stopped: "\(images) in Desktop/ExtractedMacIcons"
+        }
     }
 }
