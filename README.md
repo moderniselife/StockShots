@@ -124,6 +124,10 @@ Add `-foreground YES` to bring each app to the front. Quit StockShots first if i
 | `site/` | The website: plain HTML, CSS and JavaScript with no build step |
 | `project.yml` | [XcodeGen](https://github.com/yonaskolb/XcodeGen) spec. Run `xcodegen generate` after adding files |
 
+## Licence
+
+[MIT](LICENSE). It covers the StockShots code, not the Apple apps and artwork shown in the screenshots or saved by the app.
+
 ## Credits
 
 Made by [Mojo Layers](https://mojolayers.com). Not affiliated with Apple. App names and screenshots belong to their owners.
